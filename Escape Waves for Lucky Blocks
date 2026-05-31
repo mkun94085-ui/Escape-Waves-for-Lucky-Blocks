@@ -1,0 +1,831 @@
+-- ============================================
+-- Awak Hub V3.0 | Escape Waves for Lucky Blocks
+-- Multi-Language + Key System + Lucky OG + FPS Boost
+-- ============================================
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local Lighting = game:GetService("Lighting")
+local player = Players.LocalPlayer
+
+-- ============ LANGUAGE SYSTEM ============
+local Languages = {
+    TH = {
+        title = "⚡ Awak Hub V3 | Escape Waves",
+        key_title = "🔑 กรอกคีย์เพื่อใช้งาน",
+        key_placeholder = "ใส่คีย์ที่นี่...",
+        key_submit = "✅ ยืนยัน",
+        key_get = "🔗 รับคีย์ฟรี",
+        key_wrong = "❌ คีย์ไม่ถูกต้อง!",
+        key_correct = "✅ ยินดีต้อนรับ!",
+        tabs = {"หลัก", "ตั้งค่า", "กราฟฟิค", "คอนฟิก"},
+        sec_farm = "  💰 ฟาร์มอัตโนมัติ",
+        sec_upgrade = "  ⬆️ อัปเกรด",
+        sec_lucky = "  🍀 Lucky OG System",
+        sec_visual = "  🎨 การแสดงผล",
+        sec_fps = "  🚀 เพิ่ม FPS",
+        sec_lang = "  🌐 ภาษา",
+        sec_save = "  💾 บันทึก",
+        labels = {
+            auto_collect = "เก็บเงินอัตโนมัติ",
+            select_rarity = "เลือกระดับ Lucky Block",
+            auto_farm = "ฟาร์มระดับที่เลือก",
+            upgrade_brawler = "อัปเกรด Brawler ทั้งหมด",
+            select_gear = "เลือกอุปกรณ์",
+            buy_gear = "ซื้ออุปกรณ์อัตโนมัติ",
+            upgrade_carry = "อัปเกรดความจุ",
+            upgrade_speed = "อัปเกรดความเร็ว",
+            fullbright = "แสงเต็ม",
+            highlight = "ไฮไลท์ Lucky Block",
+            fps_boost = "เพิ่ม FPS (ลดกราฟฟิค)",
+            remove_particles = "ลบ Particle Effects",
+            remove_shadows = "ลบเงา",
+            low_render = "ลด Render Distance",
+            remove_textures = "ลบ Texture",
+            anti_afk = "Anti AFK",
+            auto_save = "บันทึกอัตโนมัติ",
+            toggle_key = "เปิด/ปิด GUI (RightShift)",
+        }
+    },
+    EN = {
+        title = "⚡ Awak Hub V3 | Escape Waves",
+        key_title = "🔑 Enter Key to Continue",
+        key_placeholder = "Enter key here...",
+        key_submit = "✅ Submit",
+        key_get = "🔗 Get Free Key",
+        key_wrong = "❌ Invalid Key!",
+        key_correct = "✅ Welcome!",
+        tabs = {"Main", "Settings", "Graphics", "Config"},
+        sec_farm = "  💰 Auto Farm",
+        sec_upgrade = "  ⬆️ Upgrades",
+        sec_lucky = "  🍀 Lucky OG System",
+        sec_visual = "  🎨 Visual",
+        sec_fps = "  🚀 FPS Boost",
+        sec_lang = "  🌐 Language",
+        sec_save = "  💾 Save",
+        labels = {
+            auto_collect = "Auto Collect Cash",
+            select_rarity = "Select Lucky Block Rarity",
+            auto_farm = "Auto Farm Selected Rarity",
+            upgrade_brawler = "Auto Upgrade All Brawlers",
+            select_gear = "Select a Gear",
+            buy_gear = "Auto Buy Selected Gear",
+            upgrade_carry = "Auto Upgrade Carry Capacity",
+            upgrade_speed = "Auto Upgrade Speed",
+            fullbright = "Full Bright",
+            highlight = "Highlight Lucky Blocks",
+            fps_boost = "FPS Boost (Low Graphics)",
+            remove_particles = "Remove Particle Effects",
+            remove_shadows = "Remove Shadows",
+            low_render = "Low Render Distance",
+            remove_textures = "Remove Textures",
+            anti_afk = "Anti AFK",
+            auto_save = "Auto Save Config",
+            toggle_key = "Toggle GUI (RightShift)",
+        }
+    },
+    VN = {
+        title = "⚡ Awak Hub V3 | Escape Waves",
+        key_title = "🔑 Nhập Key để tiếp tục",
+        key_placeholder = "Nhập key vào đây...",
+        key_submit = "✅ Xác nhận",
+        key_get = "🔗 Lấy Key miễn phí",
+        key_wrong = "❌ Key không hợp lệ!",
+        key_correct = "✅ Chào mừng!",
+        tabs = {"Chính", "Cài đặt", "Đồ họa", "Cấu hình"},
+        sec_farm = "  💰 Tự động Farm",
+        sec_upgrade = "  ⬆️ Nâng cấp",
+        sec_lucky = "  🍀 Lucky OG System",
+        sec_visual = "  🎨 Hiển thị",
+        sec_fps = "  🚀 Tăng FPS",
+        sec_lang = "  🌐 Ngôn ngữ",
+        sec_save = "  💾 Lưu",
+        labels = {
+            auto_collect = "Tự động nhặt tiền",
+            select_rarity = "Chọn độ hiếm Lucky Block",
+            auto_farm = "Tự động farm độ hiếm đã chọn",
+            upgrade_brawler = "Nâng cấp tất cả Brawler",
+            select_gear = "Chọn trang bị",
+            buy_gear = "Tự động mua trang bị",
+            upgrade_carry = "Nâng cấp sức chứa",
+            upgrade_speed = "Nâng cấp tốc độ",
+            fullbright = "Tăng sáng",
+            highlight = "Làm nổi bật Lucky Block",
+            fps_boost = "Tăng FPS (Giảm đồ họa)",
+            remove_particles = "Xóa hiệu ứng hạt",
+            remove_shadows = "Xóa bóng",
+            low_render = "Giảm khoảng cách render",
+            remove_textures = "Xóa kết cấu",
+            anti_afk = "Chống AFK",
+            auto_save = "Tự động lưu",
+            toggle_key = "Bật/Tắt GUI (RightShift)",
+        }
+    },
+    LA = {
+        title = "⚡ Awak Hub V3 | Escape Waves",
+        key_title = "🔑 ປ້ອນລະຫັດເພື່ອໃຊ້ງານ",
+        key_placeholder = "ປ້ອນລະຫັດທີ່ນີ້...",
+        key_submit = "✅ ຢືນຢັນ",
+        key_get = "🔗 ຮັບລະຫັດຟຣີ",
+        key_wrong = "❌ ລະຫັດບໍ່ຖືກຕ້ອງ!",
+        key_correct = "✅ ຍິນດີຕ້ອນຮັບ!",
+        tabs = {"ຫຼັກ", "ຕັ້ງຄ່າ", "ກຣາຟິກ", "ຄອນຟິກ"},
+        sec_farm = "  💰 ຟາມອັດຕະໂນມັດ",
+        sec_upgrade = "  ⬆️ ອັບເກຣດ",
+        sec_lucky = "  🍀 Lucky OG System",
+        sec_visual = "  🎨 ການສະແດງຜົນ",
+        sec_fps = "  🚀 ເພີ່ມ FPS",
+        sec_lang = "  🌐 ພາສາ",
+        sec_save = "  💾 ບັນທຶກ",
+        labels = {
+            auto_collect = "ເກັບເງິນອັດຕະໂນມັດ",
+            select_rarity = "ເລືອກລະດັບ Lucky Block",
+            auto_farm = "ຟາມລະດັບທີ່ເລືອກ",
+            upgrade_brawler = "ອັບເກຣດ Brawler ທັງໝົດ",
+            select_gear = "ເລືອກອຸປະກອນ",
+            buy_gear = "ຊື້ອຸປະກອນອັດຕະໂນມັດ",
+            upgrade_carry = "ອັບເກຣດຄວາມຈຸ",
+            upgrade_speed = "ອັບເກຣດຄວາມໄວ",
+            fullbright = "ແສງເຕັມ",
+            highlight = "ໄຮໄລ Lucky Block",
+            fps_boost = "ເພີ່ມ FPS (ຫຼຸດກຣາຟິກ)",
+            remove_particles = "ລຶບ Particle Effects",
+            remove_shadows = "ລຶບເງົາ",
+            low_render = "ຫຼຸດ Render Distance",
+            remove_textures = "ລຶບ Texture",
+            anti_afk = "Anti AFK",
+            auto_save = "ບັນທຶກອັດຕະໂນມັດ",
+            toggle_key = "ເປີດ/ປິດ GUI (RightShift)",
+        }
+    }
+}
+
+local currentLang = "TH"
+local L = Languages[currentLang]
+local VALID_KEY = "AWAKHUB-2024"
+
+-- ============ SCREEN GUI ============
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "AwakHubV3"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- ============ KEY SYSTEM ============
+local KeyFrame = Instance.new("Frame")
+KeyFrame.Size = UDim2.new(0, 360, 0, 260)
+KeyFrame.Position = UDim2.new(0.5, -180, 0.5, -130)
+KeyFrame.BackgroundColor3 = Color3.fromRGB(12, 10, 24)
+KeyFrame.BorderSizePixel = 0
+KeyFrame.Parent = ScreenGui
+Instance.new("UICorner", KeyFrame).CornerRadius = UDim.new(0, 14)
+local ks = Instance.new("UIStroke", KeyFrame)
+ks.Color = Color3.fromRGB(120, 60, 255); ks.Thickness = 1.5
+
+local KeyTitleBar = Instance.new("Frame", KeyFrame)
+KeyTitleBar.Size = UDim2.new(1, 0, 0, 50)
+KeyTitleBar.BackgroundColor3 = Color3.fromRGB(50, 25, 110)
+KeyTitleBar.BorderSizePixel = 0
+Instance.new("UICorner", KeyTitleBar).CornerRadius = UDim.new(0, 14)
+local ktg = Instance.new("UIGradient", KeyTitleBar)
+ktg.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(100,50,220)), ColorSequenceKeypoint.new(1, Color3.fromRGB(40,15,100))})
+ktg.Rotation = 90
+
+local KeyTitleLabel = Instance.new("TextLabel", KeyTitleBar)
+KeyTitleLabel.Size = UDim2.new(1, 0, 1, 0)
+KeyTitleLabel.BackgroundTransparency = 1
+KeyTitleLabel.Text = L.key_title
+KeyTitleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyTitleLabel.TextSize = 15; KeyTitleLabel.Font = Enum.Font.GothamBold
+
+local KeyStatus = Instance.new("TextLabel", KeyFrame)
+KeyStatus.Size = UDim2.new(1, -20, 0, 22)
+KeyStatus.Position = UDim2.new(0, 10, 0, 58)
+KeyStatus.BackgroundTransparency = 1; KeyStatus.Text = ""
+KeyStatus.TextColor3 = Color3.fromRGB(255, 100, 100)
+KeyStatus.TextSize = 12; KeyStatus.Font = Enum.Font.GothamSemibold
+
+local KeyInput = Instance.new("TextBox", KeyFrame)
+KeyInput.Size = UDim2.new(1, -20, 0, 36)
+KeyInput.Position = UDim2.new(0, 10, 0, 86)
+KeyInput.BackgroundColor3 = Color3.fromRGB(22, 16, 44)
+KeyInput.Text = ""; KeyInput.PlaceholderText = L.key_placeholder
+KeyInput.TextColor3 = Color3.fromRGB(220, 200, 255)
+KeyInput.PlaceholderColor3 = Color3.fromRGB(100, 80, 150)
+KeyInput.TextSize = 13; KeyInput.Font = Enum.Font.Gotham
+KeyInput.BorderSizePixel = 0
+Instance.new("UICorner", KeyInput).CornerRadius = UDim.new(0, 8)
+local kis = Instance.new("UIStroke", KeyInput); kis.Color = Color3.fromRGB(80,50,160); kis.Thickness = 1
+
+local SubmitBtn = Instance.new("TextButton", KeyFrame)
+SubmitBtn.Size = UDim2.new(0, 155, 0, 36)
+SubmitBtn.Position = UDim2.new(0, 10, 0, 134)
+SubmitBtn.BackgroundColor3 = Color3.fromRGB(90, 45, 200)
+SubmitBtn.Text = L.key_submit
+SubmitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+SubmitBtn.TextSize = 13; SubmitBtn.Font = Enum.Font.GothamBold
+SubmitBtn.BorderSizePixel = 0
+Instance.new("UICorner", SubmitBtn).CornerRadius = UDim.new(0, 8)
+
+local GetKeyBtn = Instance.new("TextButton", KeyFrame)
+GetKeyBtn.Size = UDim2.new(0, 155, 0, 36)
+GetKeyBtn.Position = UDim2.new(1, -165, 0, 134)
+GetKeyBtn.BackgroundColor3 = Color3.fromRGB(25, 55, 120)
+GetKeyBtn.Text = L.key_get
+GetKeyBtn.TextColor3 = Color3.fromRGB(180, 210, 255)
+GetKeyBtn.TextSize = 12; GetKeyBtn.Font = Enum.Font.GothamSemibold
+GetKeyBtn.BorderSizePixel = 0
+Instance.new("UICorner", GetKeyBtn).CornerRadius = UDim.new(0, 8)
+
+-- Version label
+local VerLabel = Instance.new("TextLabel", KeyFrame)
+VerLabel.Size = UDim2.new(1, 0, 0, 20)
+VerLabel.Position = UDim2.new(0, 0, 1, -24)
+VerLabel.BackgroundTransparency = 1
+VerLabel.Text = "Awak Hub V3.0 | Escape Waves for Lucky Blocks"
+VerLabel.TextColor3 = Color3.fromRGB(80, 60, 120)
+VerLabel.TextSize = 10; VerLabel.Font = Enum.Font.Gotham
+
+GetKeyBtn.MouseButton1Click:Connect(function()
+    pcall(function() setclipboard("https://discord.gg/awakhub") end)
+    KeyStatus.Text = "📋 คัดลอกลิงก์แล้ว!"
+    KeyStatus.TextColor3 = Color3.fromRGB(100, 200, 255)
+end)
+
+-- ============ MAIN WINDOW ============
+local MainWindow = Instance.new("Frame")
+MainWindow.Size = UDim2.new(0, 580, 0, 420)
+MainWindow.Position = UDim2.new(0.5, -290, 0.5, -210)
+MainWindow.BackgroundColor3 = Color3.fromRGB(12, 12, 20)
+MainWindow.BorderSizePixel = 0; MainWindow.Visible = false
+MainWindow.Parent = ScreenGui
+Instance.new("UICorner", MainWindow).CornerRadius = UDim.new(0, 12)
+local mws = Instance.new("UIStroke", MainWindow); mws.Color = Color3.fromRGB(80,50,180); mws.Thickness = 1.5
+
+-- Title Bar
+local TitleBar = Instance.new("Frame", MainWindow)
+TitleBar.Size = UDim2.new(1, 0, 0, 44)
+TitleBar.BackgroundColor3 = Color3.fromRGB(18, 12, 38)
+TitleBar.BorderSizePixel = 0
+Instance.new("UICorner", TitleBar).CornerRadius = UDim.new(0, 12)
+local tbg = Instance.new("UIGradient", TitleBar)
+tbg.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(90,40,200)), ColorSequenceKeypoint.new(1, Color3.fromRGB(30,10,80))})
+tbg.Rotation = 90
+
+local TitleLabel = Instance.new("TextLabel", TitleBar)
+TitleLabel.Size = UDim2.new(1, -50, 1, 0)
+TitleLabel.Position = UDim2.new(0, 14, 0, 0)
+TitleLabel.BackgroundTransparency = 1; TitleLabel.Text = L.title
+TitleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+TitleLabel.TextSize = 14; TitleLabel.Font = Enum.Font.GothamBold
+TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+local CloseBtn = Instance.new("TextButton", TitleBar)
+CloseBtn.Size = UDim2.new(0, 28, 0, 28)
+CloseBtn.Position = UDim2.new(1, -36, 0.5, -14)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(180, 40, 70)
+CloseBtn.Text = "✕"; CloseBtn.TextColor3 = Color3.fromRGB(255,255,255)
+CloseBtn.TextSize = 13; CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.BorderSizePixel = 0
+Instance.new("UICorner", CloseBtn).CornerRadius = UDim.new(0, 7)
+CloseBtn.MouseButton1Click:Connect(function()
+    TweenService:Create(MainWindow, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.In), {
+        Size = UDim2.new(0,0,0,0), Position = UDim2.new(0.5,0,0.5,0)
+    }):Play()
+    wait(0.35); ScreenGui:Destroy()
+end)
+
+-- Drag
+local drag, dragStart, startPos
+TitleBar.InputBegan:Connect(function(i)
+    if i.UserInputType == Enum.UserInputType.MouseButton1 then drag=true; dragStart=i.Position; startPos=MainWindow.Position end
+end)
+UserInputService.InputChanged:Connect(function(i)
+    if drag and i.UserInputType == Enum.UserInputType.MouseMovement then
+        local d = i.Position - dragStart
+        MainWindow.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset+d.X, startPos.Y.Scale, startPos.Y.Offset+d.Y)
+    end
+end)
+UserInputService.InputEnded:Connect(function(i) if i.UserInputType == Enum.UserInputType.MouseButton1 then drag=false end end)
+
+-- Sidebar
+local Sidebar = Instance.new("Frame", MainWindow)
+Sidebar.Size = UDim2.new(0, 112, 1, -44)
+Sidebar.Position = UDim2.new(0, 0, 0, 44)
+Sidebar.BackgroundColor3 = Color3.fromRGB(15, 10, 30)
+Sidebar.BorderSizePixel = 0
+local sbl = Instance.new("UIListLayout", Sidebar); sbl.Padding = UDim.new(0, 4)
+Instance.new("UIPadding", Sidebar).PaddingTop = UDim.new(0, 8)
+
+-- Content Area
+local ContentArea = Instance.new("Frame", MainWindow)
+ContentArea.Size = UDim2.new(1, -120, 1, -52)
+ContentArea.Position = UDim2.new(0, 116, 0, 50)
+ContentArea.BackgroundTransparency = 1
+
+-- ============ TAB SYSTEM ============
+local tabPages = {}
+local tabBtns = {}
+local allLabels = {}
+local allSections = {}
+local tabInternalNames = {"Main","Settings","Graphics","Config"}
+
+local function switchTab(name)
+    for _, t in pairs(tabPages) do t.Visible = false end
+    for n, b in pairs(tabBtns) do
+        TweenService:Create(b, TweenInfo.new(0.15), {
+            BackgroundColor3 = n==name and Color3.fromRGB(90,50,200) or Color3.fromRGB(22,16,44),
+            TextColor3 = n==name and Color3.fromRGB(255,255,255) or Color3.fromRGB(160,140,220)
+        }):Play()
+    end
+    tabPages[name].Visible = true
+end
+
+local function addSection(page, textKey)
+    local lbl = Instance.new("TextLabel")
+    lbl.Size = UDim2.new(1, -8, 0, 24)
+    lbl.BackgroundColor3 = Color3.fromRGB(55, 30, 120)
+    lbl.Text = L[textKey] or textKey
+    lbl.TextColor3 = Color3.fromRGB(220, 200, 255)
+    lbl.TextSize = 11; lbl.Font = Enum.Font.GothamBold
+    lbl.BorderSizePixel = 0; lbl.Parent = page
+    Instance.new("UICorner", lbl).CornerRadius = UDim.new(0, 6)
+    table.insert(allSections, {obj=lbl, key=textKey})
+end
+
+local function addToggle(page, labelKey, callback)
+    local frame = Instance.new("Frame")
+    frame.Size = UDim2.new(1, -8, 0, 38)
+    frame.BackgroundColor3 = Color3.fromRGB(18, 14, 36)
+    frame.BorderSizePixel = 0; frame.Parent = page
+    Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 8)
+    local fs = Instance.new("UIStroke", frame); fs.Color = Color3.fromRGB(55,35,110); fs.Thickness = 1
+
+    local lbl = Instance.new("TextLabel", frame)
+    lbl.Size = UDim2.new(1, -58, 1, 0); lbl.Position = UDim2.new(0, 10, 0, 0)
+    lbl.BackgroundTransparency = 1
+    lbl.Text = L.labels[labelKey] or labelKey
+    lbl.TextColor3 = Color3.fromRGB(210, 200, 255)
+    lbl.TextSize = 12; lbl.Font = Enum.Font.Gotham
+    lbl.TextXAlignment = Enum.TextXAlignment.Left
+    table.insert(allLabels, {obj=lbl, key=labelKey})
+
+    local togBtn = Instance.new("TextButton", frame)
+    togBtn.Size = UDim2.new(0, 42, 0, 22); togBtn.Position = UDim2.new(1, -50, 0.5, -11)
+    togBtn.BackgroundColor3 = Color3.fromRGB(50,50,70); togBtn.Text = ""; togBtn.BorderSizePixel = 0
+    Instance.new("UICorner", togBtn).CornerRadius = UDim.new(1, 0)
+    local circle = Instance.new("Frame", togBtn)
+    circle.Size = UDim2.new(0, 16, 0, 16); circle.Position = UDim2.new(0, 3, 0.5, -8)
+    circle.BackgroundColor3 = Color3.fromRGB(255,255,255); circle.BorderSizePixel = 0
+    Instance.new("UICorner", circle).CornerRadius = UDim.new(1, 0)
+
+    local on = false
+    togBtn.MouseButton1Click:Connect(function()
+        on = not on
+        TweenService:Create(togBtn, TweenInfo.new(0.2), {BackgroundColor3 = on and Color3.fromRGB(100,55,220) or Color3.fromRGB(50,50,70)}):Play()
+        TweenService:Create(circle, TweenInfo.new(0.2), {Position = on and UDim2.new(0,21,0.5,-8) or UDim2.new(0,3,0.5,-8)}):Play()
+        callback(on)
+    end)
+end
+
+local function addDropdown(page, labelKey, options, callback)
+    local frame = Instance.new("Frame")
+    frame.Size = UDim2.new(1, -8, 0, 38)
+    frame.BackgroundColor3 = Color3.fromRGB(18, 14, 36)
+    frame.BorderSizePixel = 0; frame.Parent = page
+    Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 8)
+    local fs = Instance.new("UIStroke", frame); fs.Color = Color3.fromRGB(55,35,110); fs.Thickness = 1
+
+    local lbl = Instance.new("TextLabel", frame)
+    lbl.Size = UDim2.new(0, 130, 1, 0); lbl.Position = UDim2.new(0, 10, 0, 0)
+    lbl.BackgroundTransparency = 1; lbl.Text = L.labels[labelKey] or labelKey
+    lbl.TextColor3 = Color3.fromRGB(210, 200, 255); lbl.TextSize = 12; lbl.Font = Enum.Font.Gotham
+    lbl.TextXAlignment = Enum.TextXAlignment.Left
+    table.insert(allLabels, {obj=lbl, key=labelKey})
+
+    local idx = 1
+    local dropBtn = Instance.new("TextButton", frame)
+    dropBtn.Size = UDim2.new(0, 120, 0, 26); dropBtn.Position = UDim2.new(1, -128, 0.5, -13)
+    dropBtn.BackgroundColor3 = Color3.fromRGB(40, 28, 80)
+    dropBtn.Text = options[1].." ▾"; dropBtn.TextColor3 = Color3.fromRGB(200,180,255)
+    dropBtn.TextSize = 11; dropBtn.Font = Enum.Font.GothamSemibold; dropBtn.BorderSizePixel = 0
+    Instance.new("UICorner", dropBtn).CornerRadius = UDim.new(0, 6)
+    dropBtn.MouseButton1Click:Connect(function()
+        idx = idx % #options + 1
+        dropBtn.Text = options[idx].." ▾"
+        callback(options[idx])
+    end)
+end
+
+-- Create Tabs
+for i, name in ipairs(tabInternalNames) do
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, -8, 0, 36)
+    btn.BackgroundColor3 = Color3.fromRGB(22, 16, 44)
+    btn.Text = L.tabs[i]
+    btn.TextColor3 = Color3.fromRGB(160, 140, 220)
+    btn.TextSize = 12; btn.Font = Enum.Font.GothamSemibold
+    btn.BorderSizePixel = 0; btn.Parent = Sidebar
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 8)
+
+    local page = Instance.new("ScrollingFrame")
+    page.Size = UDim2.new(1, 0, 1, 0)
+    page.BackgroundTransparency = 1; page.BorderSizePixel = 0
+    page.ScrollBarThickness = 3; page.ScrollBarImageColor3 = Color3.fromRGB(100,60,200)
+    page.Visible = false; page.CanvasSize = UDim2.new(0,0,0,0)
+    page.AutomaticCanvasSize = Enum.AutomaticSize.Y; page.Parent = ContentArea
+    local pl = Instance.new("UIListLayout", page); pl.Padding = UDim.new(0, 5)
+    Instance.new("UIPadding", page).PaddingTop = UDim.new(0, 4)
+
+    tabPages[name] = page; tabBtns[name] = btn
+    btn.MouseButton1Click:Connect(function() switchTab(name) end)
+end
+
+-- ============ MAIN TAB ============
+local mp = tabPages["Main"]
+
+addSection(mp, "sec_farm")
+addToggle(mp, "auto_collect", function(state)
+    if state then
+        _G.collectConn = RunService.Heartbeat:Connect(function()
+            local char = player.Character; if not char then return end
+            local root = char:FindFirstChild("HumanoidRootPart"); if not root then return end
+            for _, obj in pairs(workspace:GetDescendants()) do
+                if obj.Name=="Cash" or obj.Name=="Money" or obj.Name=="Coin" then
+                    if (obj.Position-root.Position).Magnitude < 50 then root.CFrame = CFrame.new(obj.Position) end
+                end
+            end
+        end)
+    else if _G.collectConn then _G.collectConn:Disconnect() end end
+end)
+
+local selRarity = "Common"
+addDropdown(mp, "select_rarity", {"Common","Rare","Epic","Legendary","Mythic","Divine","Exclusive"}, function(v) selRarity = v end)
+
+addToggle(mp, "auto_farm", function(state)
+    if state then
+        _G.farmConn = RunService.Heartbeat:Connect(function()
+            local char = player.Character; if not char then return end
+            local root = char:FindFirstChild("HumanoidRootPart"); if not root then return end
+            for _, obj in pairs(workspace:GetDescendants()) do
+                if obj.Name:find(selRarity) then
+                    root.CFrame = CFrame.new(obj.Position + Vector3.new(0,3,0))
+                    local cd = obj:FindFirstChildOfClass("ClickDetector")
+                    if cd then pcall(function() fireclickdetector(cd) end) end
+                end
+            end
+        end)
+    else if _G.farmConn then _G.farmConn:Disconnect() end end
+end)
+
+addSection(mp, "sec_upgrade")
+addToggle(mp, "upgrade_brawler", function(state)
+    if state then
+        _G.brawlerConn = RunService.Heartbeat:Connect(function()
+            for _, g in pairs(player.PlayerGui:GetDescendants()) do
+                if g:IsA("TextButton") and g.Text:find("Upgrade") then pcall(function() g.MouseButton1Click:Fire() end) end
+            end
+        end)
+    else if _G.brawlerConn then _G.brawlerConn:Disconnect() end end
+end)
+
+local selGear = "Sword"
+addDropdown(mp, "select_gear", {"Sword","Shield","Boots","Helmet","Armor","Ring","Amulet"}, function(v) selGear = v end)
+
+addToggle(mp, "buy_gear", function(state)
+    if state then
+        _G.gearConn = RunService.Heartbeat:Connect(function()
+            for _, obj in pairs(workspace:GetDescendants()) do
+                if obj.Name:find(selGear) then
+                    local pp = obj:FindFirstChildOfClass("ProximityPrompt")
+                    if pp then pcall(function() fireproximityprompt(pp) end) end
+                end
+            end
+        end)
+    else if _G.gearConn then _G.gearConn:Disconnect() end end
+end)
+
+addToggle(mp, "upgrade_carry", function(state)
+    if state then
+        _G.carryConn = RunService.Heartbeat:Connect(function()
+            for _, g in pairs(player.PlayerGui:GetDescendants()) do
+                if g:IsA("TextButton") and g.Text:find("Carry") then pcall(function() g.MouseButton1Click:Fire() end) end
+            end
+        end)
+    else if _G.carryConn then _G.carryConn:Disconnect() end end
+end)
+
+addToggle(mp, "upgrade_speed", function(state)
+    if state then
+        _G.speedUpConn = RunService.Heartbeat:Connect(function()
+            for _, g in pairs(player.PlayerGui:GetDescendants()) do
+                if g:IsA("TextButton") and g.Text:find("Speed") then pcall(function() g.MouseButton1Click:Fire() end) end
+            end
+        end)
+    else if _G.speedUpConn then _G.speedUpConn:Disconnect() end end
+end)
+
+-- ============ LUCKY OG SYSTEM ============
+addSection(mp, "sec_lucky")
+
+local luckyXP = 0
+local luckyOGLevel = 1
+local luckyMultiplier = 1
+local boostActive = false
+
+local luckyLevels = {
+    {name="OG Starter",   mult=1,   color=Color3.fromRGB(180,180,180), req=0},
+    {name="OG Bronze",    mult=2,   color=Color3.fromRGB(200,120,60),  req=100},
+    {name="OG Silver",    mult=3,   color=Color3.fromRGB(180,200,220), req=300},
+    {name="OG Gold",      mult=5,   color=Color3.fromRGB(255,200,0),   req=600},
+    {name="OG Diamond",   mult=8,   color=Color3.fromRGB(100,220,255), req=1000},
+    {name="OG Mythic",    mult=12,  color=Color3.fromRGB(200,80,255),  req=1500},
+    {name="OG Legendary", mult=20,  color=Color3.fromRGB(255,120,0),   req=2500},
+    {name="OG Divine",    mult=35,  color=Color3.fromRGB(255,50,50),   req=4000},
+    {name="OG Supreme",   mult=50,  color=Color3.fromRGB(255,0,128),   req=6000},
+    {name="🌟 OG GOD",    mult=100, color=Color3.fromRGB(255,220,0),   req=10000},
+}
+
+-- Lucky OG Info Card
+local luckyCard = Instance.new("Frame")
+luckyCard.Size = UDim2.new(1, -8, 0, 56)
+luckyCard.BackgroundColor3 = Color3.fromRGB(18, 14, 36)
+luckyCard.BorderSizePixel = 0; luckyCard.Parent = mp
+Instance.new("UICorner", luckyCard).CornerRadius = UDim.new(0, 8)
+local lcs = Instance.new("UIStroke", luckyCard); lcs.Color = Color3.fromRGB(255,180,0); lcs.Thickness = 1.5
+
+local luckyNameLabel = Instance.new("TextLabel", luckyCard)
+luckyNameLabel.Size = UDim2.new(0.6, 0, 0.5, 0)
+luckyNameLabel.Position = UDim2.new(0, 10, 0, 4)
+luckyNameLabel.BackgroundTransparency = 1
+luckyNameLabel.Text = "🍀 OG Starter"
+luckyNameLabel.TextColor3 = Color3.fromRGB(255, 200, 80)
+luckyNameLabel.TextSize = 13; luckyNameLabel.Font = Enum.Font.GothamBold
+luckyNameLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+local luckyMultLabel = Instance.new("TextLabel", luckyCard)
+luckyMultLabel.Size = UDim2.new(0.4, -10, 0.5, 0)
+luckyMultLabel.Position = UDim2.new(0.6, 0, 0, 4)
+luckyMultLabel.BackgroundTransparency = 1
+luckyMultLabel.Text = "x1 Drop"
+luckyMultLabel.TextColor3 = Color3.fromRGB(255, 255, 100)
+luckyMultLabel.TextSize = 12; luckyMultLabel.Font = Enum.Font.GothamSemibold
+luckyMultLabel.TextXAlignment = Enum.TextXAlignment.Right
+
+local luckyXPLabel = Instance.new("TextLabel", luckyCard)
+luckyXPLabel.Size = UDim2.new(0.5, 0, 0.4, 0)
+luckyXPLabel.Position = UDim2.new(0, 10, 0.55, 0)
+luckyXPLabel.BackgroundTransparency = 1
+luckyXPLabel.Text = "✨ XP: 0"
+luckyXPLabel.TextColor3 = Color3.fromRGB(180,255,180)
+luckyXPLabel.TextSize = 11; luckyXPLabel.Font = Enum.Font.GothamSemibold
+luckyXPLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+-- XP Bar
+local barBG = Instance.new("Frame", luckyCard)
+barBG.Size = UDim2.new(0.45, -10, 0, 8)
+barBG.Position = UDim2.new(0.55, 0, 0.6, 0)
+barBG.BackgroundColor3 = Color3.fromRGB(30,20,55); barBG.BorderSizePixel = 0
+Instance.new("UICorner", barBG).CornerRadius = UDim.new(1, 0)
+
+local barFill = Instance.new("Frame", barBG)
+barFill.Size = UDim2.new(0.05, 0, 1, 0)
+barFill.BackgroundColor3 = Color3.fromRGB(255,180,0); barFill.BorderSizePixel = 0
+Instance.new("UICorner", barFill).CornerRadius = UDim.new(1, 0)
+local bfg = Instance.new("UIGradient", barFill)
+bfg.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255,220,50)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255,100,0))})
+
+local function updateLuckyLevel()
+    for i = #luckyLevels, 1, -1 do
+        if luckyXP >= luckyLevels[i].req then
+            luckyOGLevel = i
+            if not boostActive then luckyMultiplier = luckyLevels[i].mult end
+            luckyNameLabel.Text = "🍀 "..luckyLevels[i].name
+            luckyNameLabel.TextColor3 = luckyLevels[i].color
+            luckyMultLabel.Text = "x"..luckyMultiplier.." Drop"
+            luckyMultLabel.TextColor3 = luckyLevels[i].color
+            lcs.Color = luckyLevels[i].color
+            local nextReq = luckyLevels[i+1] and luckyLevels[i+1].req or luckyLevels[i].req
+            local progress = math.clamp((luckyXP - luckyLevels[i].req) / math.max(1, nextReq - luckyLevels[i].req), 0, 1)
+            TweenService:Create(barFill, TweenInfo.new(0.3), {Size = UDim2.new(progress, 0, 1, 0)}):Play()
+            barFill.BackgroundColor3 = luckyLevels[i].color
+            break
+        end
+    end
+end
+
+-- Auto Lucky OG Farm
+addToggle(mp, "auto_farm", function(state)
+    if state then
+        _G.luckyOGConn = RunService.Heartbeat:Connect(function()
+            local char = player.Character; if not char then return end
+            local root = char:FindFirstChild("HumanoidRootPart"); if not root then return end
+            for _, obj in pairs(workspace:GetDescendants()) do
+                if obj.Name:find("Lucky") or obj.Name:find("Block") then
+                    if (obj.Position - root.Position).Magnitude < 200 then
+                        root.CFrame = CFrame.new(obj.Position + Vector3.new(0,3,0))
+                        local cd = obj:FindFirstChildOfClass("ClickDetector")
+                        if cd then
+                            pcall(function() fireclickdetector(cd) end)
+                            luckyXP = luckyXP + (5 * luckyMultiplier)
+                            updateLuckyLevel()
+                        end
+                        local pp = obj:FindFirstChildOfClass("ProximityPrompt")
+                        if pp then
+                            pcall(function() fireproximityprompt(pp) end)
+                            luckyXP = luckyXP + (3 * luckyMultiplier)
+                            updateLuckyLevel()
+                        end
+                    end
+                end
+            end
+        end)
+    else if _G.luckyOGConn then _G.luckyOGConn:Disconnect() end end
+end)
+
+-- Boost Button
+local boostBtn = Instance.new("TextButton")
+boostBtn.Size = UDim2.new(1, -8, 0, 34)
+boostBtn.BackgroundColor3 = Color3.fromRGB(60, 30, 130)
+boostBtn.Text = "⚡ Lucky OG Boost (x2 XP 10วิ)"
+boostBtn.TextColor3 = Color3.fromRGB(255, 220, 100)
+boostBtn.TextSize = 12; boostBtn.Font = Enum.Font.GothamBold
+boostBtn.BorderSizePixel = 0; boostBtn.Parent = mp
+Instance.new("UICorner", boostBtn).CornerRadius = UDim.new(0, 8)
+local bbs = Instance.new("UIStroke", boostBtn); bbs.Color = Color3.fromRGB(255,180,0)
+
+boostBtn.MouseButton1Click:Connect(function()
+    if boostActive then return end
+    boostActive = true
+    local origMult = luckyMultiplier
+    luckyMultiplier = luckyMultiplier * 2
+    boostBtn.BackgroundColor3 = Color3.fromRGB(200,100,0)
+    for i = 10, 1, -1 do
+        boostBtn.Text = "⏳ Boost Active! ("..i.."วิ)"
+        wait(1)
+    end
+    luckyMultiplier = origMult
+    boostBtn.Text = "⚡ Lucky OG Boost (x2 XP 10วิ)"
+    boostBtn.BackgroundColor3 = Color3.fromRGB(60,30,130)
+    boostActive = false
+end)
+
+-- Update XP Label loop
+RunService.Heartbeat:Connect(function()
+    luckyXPLabel.Text = "✨ XP: "..math.floor(luckyXP)
+end)
+
+-- ============ SETTINGS TAB ============
+local sp = tabPages["Settings"]
+addSection(sp, "sec_lang")
+
+local langFrame = Instance.new("Frame")
+langFrame.Size = UDim2.new(1, -8, 0, 42)
+langFrame.BackgroundTransparency = 1; langFrame.Parent = sp
+local ll = Instance.new("UIListLayout", langFrame)
+ll.FillDirection = Enum.FillDirection.Horizontal; ll.Padding = UDim.new(0, 4)
+Instance.new("UIPadding", langFrame).PaddingLeft = UDim.new(0, 2)
+
+local langBtns = {}
+local function updateLanguage(code)
+    currentLang = code; L = Languages[code]
+    TitleLabel.Text = L.title
+    KeyTitleLabel.Text = L.key_title
+    for i, name in ipairs(tabInternalNames) do tabBtns[name].Text = L.tabs[i] end
+    for _, item in pairs(allLabels) do if L.labels[item.key] then item.obj.Text = L.labels[item.key] end end
+    for _, item in pairs(allSections) do if L[item.key] then item.obj.Text = L[item.key] end end
+    for c, b in pairs(langBtns) do
+        TweenService:Create(b, TweenInfo.new(0.15), {BackgroundColor3 = c==code and Color3.fromRGB(90,45,200) or Color3.fromRGB(30,20,60)}):Play()
+    end
+end
+
+for _, info in ipairs({{"TH","🇹🇭 TH"},{"EN","🇬🇧 EN"},{"VN","🇻🇳 VN"},{"LA","🇱🇦 LA"}}) do
+    local code, label = info[1], info[2]
+    local lb = Instance.new("TextButton")
+    lb.Size = UDim2.new(0, 58, 0, 32)
+    lb.BackgroundColor3 = code=="TH" and Color3.fromRGB(90,45,200) or Color3.fromRGB(30,20,60)
+    lb.Text = label; lb.TextColor3 = Color3.fromRGB(255,255,255)
+    lb.TextSize = 11; lb.Font = Enum.Font.GothamBold
+    lb.BorderSizePixel = 0; lb.Parent = langFrame
+    Instance.new("UICorner", lb).CornerRadius = UDim.new(0, 7)
+    langBtns[code] = lb
+    lb.MouseButton1Click:Connect(function() updateLanguage(code) end)
+end
+
+addSection(sp, "sec_visual")
+addToggle(sp, "fullbright", function(state)
+    Lighting.Brightness = state and 10 or 2
+    Lighting.GlobalShadows = not state
+end)
+addToggle(sp, "highlight", function(state)
+    for _, obj in pairs(workspace:GetDescendants()) do
+        if obj.Name:find("Lucky") then
+            if state then
+                local sel = Instance.new("SelectionBox", obj)
+                sel.Name = "LHL"; sel.Adornee = obj
+                sel.Color3 = Color3.fromRGB(255,200,0); sel.LineThickness = 0.05
+            else
+                local h = obj:FindFirstChild("LHL"); if h then h:Destroy() end
+            end
+        end
+    end
+end)
+addToggle(sp, "anti_afk", function(state) _G.antiAfk = state end)
+
+-- ============ GRAPHICS TAB ============
+local gp = tabPages["Graphics"]
+addSection(gp, "sec_fps")
+
+addToggle(gp, "fps_boost", function(state)
+    if state then
+        pcall(function() settings().Rendering.QualityLevel = Enum.QualityLevel.Level01 end)
+        Lighting.FogEnd = 1000000; Lighting.FogStart = 999999
+    else
+        pcall(function() settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic end)
+    end
+end)
+addToggle(gp, "remove_particles", function(state)
+    for _, obj in pairs(workspace:GetDescendants()) do
+        if obj:IsA("ParticleEmitter") or obj:IsA("Smoke") or obj:IsA("Fire") or obj:IsA("Sparkles") then
+            obj.Enabled = not state
+        end
+    end
+end)
+addToggle(gp, "remove_shadows", function(state)
+    Lighting.GlobalShadows = not state
+    for _, obj in pairs(workspace:GetDescendants()) do
+        if obj:IsA("BasePart") then obj.CastShadow = not state end
+    end
+end)
+addToggle(gp, "low_render", function(state)
+    workspace.StreamingMinRadius = state and 32 or 64
+    workspace.StreamingTargetRadius = state and 64 or 256
+end)
+addToggle(gp, "remove_textures", function(state)
+    for _, obj in pairs(workspace:GetDescendants()) do
+        if obj:IsA("Decal") or obj:IsA("Texture") then obj.Transparency = state and 1 or 0 end
+        if obj:IsA("BasePart") and state then obj.Material = Enum.Material.SmoothPlastic end
+    end
+end)
+
+-- ============ CONFIG TAB ============
+local cp = tabPages["Config"]
+addSection(cp, "sec_save")
+addToggle(cp, "auto_save", function(state) _G.autoSave = state end)
+addToggle(cp, "toggle_key", function(state)
+    if state then
+        _G.toggleConn = UserInputService.InputBegan:Connect(function(i)
+            if i.KeyCode == Enum.KeyCode.RightShift then
+                MainWindow.Visible = not MainWindow.Visible
+            end
+        end)
+    else if _G.toggleConn then _G.toggleConn:Disconnect() end end
+end)
+
+-- ============ KEY SUBMIT LOGIC ============
+local function openMainWindow()
+    KeyFrame.Visible = false
+    MainWindow.Visible = true
+    switchTab("Main")
+    MainWindow.Size = UDim2.new(0,0,0,0)
+    MainWindow.Position = UDim2.new(0.5,0,0.5,0)
+    TweenService:Create(MainWindow, TweenInfo.new(0.4, Enum.EasingStyle.Back), {
+        Size = UDim2.new(0,580,0,420),
+        Position = UDim2.new(0.5,-290,0.5,-210)
+    }):Play()
+end
+
+SubmitBtn.MouseButton1Click:Connect(function()
+    local input = KeyInput.Text:upper():gsub("%s","")
+    if input == VALID_KEY then
+        KeyStatus.Text = L.key_correct
+        KeyStatus.TextColor3 = Color3.fromRGB(100,255,150)
+        wait(0.8); openMainWindow()
+    else
+        KeyStatus.Text = L.key_wrong
+        KeyStatus.TextColor3 = Color3.fromRGB(255,80,80)
+        TweenService:Create(KeyFrame, TweenInfo.new(0.06, Enum.EasingStyle.Bounce, Enum.EasingDirection.Out, 4), {
+            Position = UDim2.new(0.5,-175,0.5,-130)
+        }):Play()
+        wait(0.3)
+        TweenService:Create(KeyFrame, TweenInfo.new(0.2), {Position = UDim2.new(0.5,-180,0.5,-130)}):Play()
+    end
+end)
+
+-- Key Enter support
+KeyInput.FocusLost:Connect(function(enterPressed)
+    if enterPressed then SubmitBtn.MouseButton1Click:Fire() end
+end)
+
+-- Open Animation
+KeyFrame.Size = UDim2.new(0,0,0,0)
+KeyFrame.Position = UDim2.new(0.5,0,0.5,0)
+TweenService:Create(KeyFrame, TweenInfo.new(0.4, Enum.EasingStyle.Back), {
+    Size = UDim2.new(0,360,0,260),
+    Position = UDim2.new(0.5,-180,0.5,-130)
+}):Play()
+
+print("✅ Awak Hub V3.0 Loaded!")
+print("🔑 Key: AWAKHUB-2024")
